@@ -1,0 +1,643 @@
+<section class="section">
+    <div class="dashboard-container" id="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <h3>Dashboard</h3>
+            <div class="sidebar-menu">
+                <button id="overview-button" class="sidebar-link active"
+                    (click)="switchSection('overview')">Overview</button>
+                <button id="team-button" class="sidebar-link" (click)="switchSection('team')">Team</button>
+                <button id="profile-button" class="sidebar-link" (click)="switchSection('profile')">Profile</button>
+                <button id="settings-button" class="sidebar-link" (click)="switchSection('settings')">Settings</button>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard Content -->
+        <div class="main-dashboard">
+            <!-- Overview Section -->
+            <div id="overview" class="dashboard-section active">
+                <div class="card">
+                    <h3 class="card-title">Welcome, {{userService.firstName() || ''}}!</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 20px;">You're logged in and ready to
+                        compete. Here's your current status:</p>
+                    <div class="stat-row">
+                        <div class="stat-box">
+                            <div class="stat-label">Current Points</div>
+                            <div class="stat-value">{{teamMemberService.getTeamMemberData()?.points}}</div>
+                        </div>
+                        @if(teamService.getTeamData() && teamService.getTeamData()?.id != 0){
+                        <div class="stat-box">
+                            <div class="stat-label">Team Ranking</div>
+                            <div class="stat-value">#{{teamService.getTeamData()?.rank}}</div>
+                        </div>
+                        }
+                        <div class="stat-box">
+                            <div class="stat-label">Challenges Completed</div>
+                            <div class="stat-value">
+                                {{challengesService.challengesCompleted().length}}/{{completedCount()}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">Progress to Victory</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill" style="--progress: {{fillPercent()}}%;">
+                            {{fillPercent()}}%
+                        </div>
+                    </div>
+                    <p id="progress-text" style="color: var(--text-muted); font-size: 0.95rem;">
+                        You need <span
+                            style="font-weight: bold; color: var(--neon-electric-blue)">{{pointsNeeded()}}</span> more
+                        points to reach the top
+                        position!
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">Challenges</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 20px;">Completed Challenges:</p>
+                    <div id="completed-challenges"
+                        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                        <div
+                            style="background: rgba(0, 191, 255, 0.05); border-left: 4px solid var(--neon-electric-blue); padding: 15px; border-radius: 4px;">
+                            <p style="color: var(--neon-electric-blue); font-weight: 600; margin-bottom: 5px;">
+                                Web Development</p>
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">+250 points</p>
+                        </div>
+                        <div
+                            style="background: rgba(0, 191, 255, 0.05); border-left: 4px solid var(--neon-electric-blue); padding: 15px; border-radius: 4px;">
+                            <p style="color: var(--neon-electric-blue); font-weight: 600; margin-bottom: 5px;">
+                                Mobile App</p>
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">+300 points</p>
+                        </div>
+                        <div
+                            style="background: rgba(0, 191, 255, 0.05); border-left: 4px solid var(--neon-electric-blue); padding: 15px; border-radius: 4px;">
+                            <p style="color: var(--neon-electric-blue); font-weight: 600; margin-bottom: 5px;">
+                                AI Integration</p>
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">+350 points</p>
+                        </div>
+                    </div>
+                    <p style="color: var(--text-muted); margin-bottom: 20px; margin-top: 20px;">Available Challenges:
+                    </p>
+                    <div id="available-challenges"
+                        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                        <div
+                            style="background: rgba(0, 191, 255, 0.05); border-left: 4px solid var(--neon-electric-blue); padding: 15px; border-radius: 4px;">
+                            <p style="color: var(--neon-electric-blue); font-weight: 600; margin-bottom: 5px;">
+                                Web Development</p>
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">+250 points</p>
+                        </div>
+                        <div
+                            style="background: rgba(0, 191, 255, 0.05); border-left: 4px solid var(--neon-electric-blue); padding: 15px; border-radius: 4px;">
+                            <p style="color: var(--neon-electric-blue); font-weight: 600; margin-bottom: 5px;">
+                                Mobile App</p>
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">+300 points</p>
+                        </div>
+                        <div
+                            style="background: rgba(0, 191, 255, 0.05); border-left: 4px solid var(--neon-electric-blue); padding: 15px; border-radius: 4px;">
+                            <p style="color: var(--neon-electric-blue); font-weight: 600; margin-bottom: 5px;">
+                                AI Integration</p>
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">+350 points</p>
+                        </div>
+                    </div>
+                    <p style="color: var(--text-muted); margin-bottom: 20px; margin-top: 20px;">Hidden Challenges:</p>
+                    <div id="hidden-challenges"
+                        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                        <div
+                            style="background: rgba(0, 191, 255, 0.05); border-left: 4px solid var(--neon-electric-blue); padding: 15px; border-radius: 4px;">
+                            <p style="color: var(--neon-electric-blue); font-weight: 600; margin-bottom: 5px;">
+                                ???</p>
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">+250 points</p>
+                        </div>
+                        <div
+                            style="background: rgba(0, 191, 255, 0.05); border-left: 4px solid var(--neon-electric-blue); padding: 15px; border-radius: 4px;">
+                            <p style="color: var(--neon-electric-blue); font-weight: 600; margin-bottom: 5px;">
+                                ???</p>
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">+300 points</p>
+                        </div>
+                        <div
+                            style="background: rgba(0, 191, 255, 0.05); border-left: 4px solid var(--neon-electric-blue); padding: 15px; border-radius: 4px;">
+                            <p style="color: var(--neon-electric-blue); font-weight: 600; margin-bottom: 5px;">
+                                ???</p>
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">+350 points</p>
+                        </div>
+                    </div>
+                    <p style="color: var(--text-muted); margin-bottom: 20px; margin-top: 20px;">Unavailable Challenges:
+                    </p>
+                    <div id="unavailable-challenges"
+                        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                        <div
+                            style="background: rgba(0, 191, 255, 0.05); border-left: 4px solid var(--neon-electric-blue); padding: 15px; border-radius: 4px;">
+                            <p style="color: var(--neon-electric-blue); font-weight: 600; margin-bottom: 5px;">
+                                ???</p>
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">+250 points</p>
+                        </div>
+                        <div
+                            style="background: rgba(0, 191, 255, 0.05); border-left: 4px solid var(--neon-electric-blue); padding: 15px; border-radius: 4px;">
+                            <p style="color: var(--neon-electric-blue); font-weight: 600; margin-bottom: 5px;">
+                                ???</p>
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">+300 points</p>
+                        </div>
+                        <div
+                            style="background: rgba(0, 191, 255, 0.05); border-left: 4px solid var(--neon-electric-blue); padding: 15px; border-radius: 4px;">
+                            <p style="color: var(--neon-electric-blue); font-weight: 600; margin-bottom: 5px;">
+                                ???</p>
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">+350 points</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Section -->
+            <div id="team" class="dashboard-section">
+                <div class="card">
+                    @if(teamService.getTeamData() !== null && teamService.getTeamData()?.id != 0){
+                    <h3 class="card-title">Your Team</h3>
+                    <div class="team-action-buttons">
+                        <button class="btn btn-primary edit-team-btn" id="editTeamBtn" (click)="editTeamToggle()">Edit
+                            Team</button>
+                        <button class="btn btn-secondary leave-team-btn" id="leaveTeamBtn" (click)="leaveTeam()">Leave
+                            Team</button>
+                    </div>
+                    <div class="team-info">
+                        <h4>{{teamService.teamData()?.name}}</h4>
+                        <div class="stat-row">
+                            <div class="stat-box">
+                                <div class="stat-label">Team Members</div>
+                                <div class="stat-value">{{teamService.teamMemberCount()}}</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-label">Team Points</div>
+                                <div class="stat-value">{{teamService.teamData()?.totalPoints}}</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-label">Team Rank</div>
+                                <div class="stat-value">#{{teamService.teamData()?.rank}}</div>
+                            </div>
+                        </div>
+                        <div class="repo-links">
+                            <a href="{{teamService.teamData()?.githubRepo}}" target="_blank" class="link-btn">GitHub
+                                Repo</a>
+                            <a href="{{teamService.teamData()?.devpostLink}}" target="_blank" class="link-btn">Devpost
+                                Project</a>
+                        </div>
+                    </div>
+                    <div class="team-management">
+                        <h4
+                            style="color: var(--neon-cyan); margin-top: 30px; margin-bottom: 20px; font-family: var(--font-header);">
+                            Team Members</h4>
+                        <div class="team-top-actions">
+                            <button class="btn btn-primary invite-btn" id="inviteMemberBtn"
+                                (click)="copyInviteLink()">Copy
+                                Invite
+                                Link</button>
+                            @if(teamMemberService.isCaptain() || teamMemberService.isViceCaptain()){
+                            <button class="btn btn-secondary team-check-in-btn" id="teamCheckInBtn"
+                                (click)="openTeamCheckInModal()">Check In Team</button>
+                            }
+                        </div>
+                        <div class="team-members-list">
+                            @if(teamService.teamMemberCount() == 0){
+                            <p style="color: var(--text-muted);">Your team has no members yet. Invite others to
+                                join!
+                            </p>
+                            }
+                            @else {
+                            @for (member of teamService.teamMembers(); track $index) {
+                            <div class="member-card" style="position: relative;">
+                                @if(member.isCaptain){
+                                <img src="assets/team-captain-icon.svg" alt="Captain Badge" class="team-badge-shadow"
+                                    [ngStyle]="{'filter': colorConverterService.hexToFilter('#9D00FF')}">
+                                <img src="assets/team-captain-icon.svg" alt="Captain Badge" class="team-badge"
+                                    [ngStyle]="{'filter': colorConverterService.hexToFilter('#00BFFF')}">
+                                }
+                                @if(member.isViceCaptain && !member.isCaptain){
+                                <img src="assets/team-viceCaptain-icon.svg" alt="Vice Captain Badge"
+                                    class="team-badge-shadow"
+                                    [ngStyle]="{'filter': colorConverterService.hexToFilter('#FF00FF')}">
+                                <img src="assets/team-viceCaptain-icon.svg" alt="Vice Captain Badge" class="team-badge"
+                                    [ngStyle]="{'filter': colorConverterService.hexToFilter('#00FFE0')}">
+                                }
+                                <div style="position: absolute; width: 100%; height: 60px; left: 0;">
+                                    <div class="member-background"
+                                        [ngStyle]="{'background': member.altColorBackground}">
+                                    </div>
+                                </div>
+                                <img [src]="member.profilePictureUrl || member.altProfilePictureUrl"
+                                    [ngStyle]="{'filter': (!member.profilePictureUrl || member.profilePictureUrl === member.altProfilePictureUrl) ? colorConverterService.hexToFilter(member.altColorForeground) : ''}"
+                                    alt="Avatar" class="member-avatar">
+                                <div class="member-name">{{member.firstName}} {{member.lastName}}</div>
+                                <!-- <div class="member-role">{{member.role || 'Member'}}</div> -->
+                                @if(teamMemberService.isCaptain() || teamMemberService.isViceCaptain()){
+                                <div class="member-buttons">
+                                    @if(teamMemberService.isCaptain() && (member.isViceCaptain ||
+                                    (!member.isViceCaptain
+                                    && !member.isCaptain))){
+                                    <button class="btn btn-primary" id="promote-member-{{member.userId}}"
+                                        (click)="promoteMember($event)">Promote</button>
+                                    }
+                                    @if(teamMemberService.isCaptain() && (member.isViceCaptain &&
+                                    !member.isCaptain)){
+                                    <button class="btn btn-secondary" id="demote-member-{{member.userId}}"
+                                        (click)="demoteMember($event)">Demote</button>
+                                    }
+                                    @if(!member.isCaptain && (teamMemberService.isCaptain() ||
+                                    (teamMemberService.isViceCaptain() && (!member.isViceCaptain &&
+                                    !member.isCaptain)))){
+                                    <button class="btn btn-secondary" id="kick-member-{{member.userId}}"
+                                        (click)="kickMember($event)">Kick</button>
+                                    }
+                                </div>
+                                }
+                            </div>
+                            }
+                            }
+                        </div>
+                        @if(teamMemberService.isCaptain() || teamMemberService.isViceCaptain()){
+                        <h4
+                            style="color: var(--neon-cyan); margin-top: 30px; margin-bottom: 20px; font-family: var(--font-header);">
+                            Join Requests</h4>
+                        <div class="team-members-list">
+                            @if(teamService.joinRequests().length == 0){
+                            <p style="color: var(--text-muted);">You have no requests, check back later.</p>
+                            }
+                            @else {
+                            @for (member of teamService.joinRequests(); track $index) {
+                            <div class="member-card">
+                                <div class="member-background">
+                                </div>
+                                <img [src]="member.profilePictureUrl || member.altProfilePictureUrl"
+                                    [ngStyle]="{'filter': (!member.profilePictureUrl || member.profilePictureUrl === member.altProfilePictureUrl) ? colorConverterService.hexToFilter(member.altColorForeground) : ''}"
+                                    alt="Avatar" class="member-avatar">
+                                <div class="member-name">{{member.firstName}} {{member.lastName}}</div>
+                                <div class="member-buttons">
+                                    <button class="btn btn-primary" id="approve-request-{{member.userId}}"
+                                        (click)="approveRequest(member.userId)">Approve</button>
+                                    <button class="btn btn-secondary" id="reject-request-{{member.userId}}"
+                                        (click)="rejectRequest(member.userId)">Deny</button>
+                                </div>
+                            </div>
+                            }
+                            }
+                        </div>
+                        }
+                    </div>
+                    }
+                    @else {
+                    <!-- Find a team -->
+                    <h3 class="card-title">Find a Team to Join</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 20px;">You are not currently part of a team.
+                        Browse available teams
+                        below
+                        or create your own!</p>
+                    <button class="btn btn-primary create-team-btn" id="createTeamBtn"
+                        (click)="toggleTeamCreator()">Create
+                        a Team</button>
+                    <div id="available-teams"
+                        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
+                        @for(team of availableTeams(); track $index) {
+                        <div class="team-card">
+                            <h4>{{team.name}}</h4>
+                            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 10px;">
+                                {{team.lookingFor}}</p>
+                            <div class="team-button-container">
+                                <button class="btn btn-primary team-invite-btn"
+                                    (click)="copyTargetTeamInviteLink(team.id)">Copy Invite
+                                    Link</button>
+                            </div>
+                        </div>
+                        }
+                    </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Profile Section -->
+            <div id="profile" class="dashboard-section">
+                <div class="card">
+                    <h3 class="card-title">Your Profile</h3>
+                    <button class="btn btn-primary edit-profile-btn" id="editProfile" (click)="editProfileToggle()">Edit
+                        Profile
+                    </button>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                        <div>
+                            <h4 style="color: var(--neon-cyan); margin-bottom: 15px;">Personal Information</h4>
+                            <div style="display: flex; flex-direction: column; gap: 15px;">
+                                <div>
+                                    <label style="color: var(--text-muted); font-size: 0.9rem;">First
+                                        Name</label>
+                                    <p style="color: var(--text-light); font-weight: 600;">
+                                        {{userService.firstName()}}
+                                    </p>
+                                </div>
+                                <div>
+                                    <label style="color: var(--text-muted); font-size: 0.9rem;">Last
+                                        Name</label>
+                                    <p style="color: var(--text-light); font-weight: 600;">
+                                        {{userService.lastName()}}
+                                    </p>
+                                </div>
+                                <div>
+                                    <label style="color: var(--text-muted); font-size: 0.9rem;">Email</label>
+                                    <p style="color: var(--text-light); font-weight: 600;">{{userService.email()}}
+                                    </p>
+                                </div>
+                                <div>
+                                    <label style="color: var(--text-muted); font-size: 0.9rem;">GitHub
+                                        Username</label>
+                                    <p style="color: var(--text-light); font-weight: 600;">
+                                        {{userService.githubUsername() || 'Not set'}}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--neon-cyan); margin-bottom: 15px;">Education & Skills</h4>
+                            <div style="display: flex; flex-direction: column; gap: 15px;">
+                                <div>
+                                    <label style="color: var(--text-muted); font-size: 0.9rem;">School</label>
+                                    <p style="color: var(--text-light); font-weight: 600;">{{userService.school()}}
+                                    </p>
+                                </div>
+                                <div>
+                                    <label style="color: var(--text-muted); font-size: 0.9rem;">Major</label>
+                                    <p style="color: var(--text-light); font-weight: 600;">{{userService.major()}}
+                                    </p>
+                                </div>
+                                <div>
+                                    <label style="color: var(--text-muted); font-size: 0.9rem;">Year</label>
+                                    <p style="color: var(--text-light); font-weight: 600;">
+                                        {{userService.schoolYear()}}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--neon-cyan); margin-bottom: 15px;">Event</h4>
+                            <div style="display: flex; flex-direction: column; gap: 15px;">
+                                <div>
+                                    <label style="color: var(--text-muted); font-size: 0.9rem;">Shirt Size</label>
+                                    <p style="color: var(--text-light); font-weight: 600;">
+                                        {{userService.shirtSizeName()}}
+                                    </p>
+                                </div>
+                                <div>
+                                    <label style="color: var(--text-muted); font-size: 0.9rem;">Allergies</label>
+                                    <p style="color: var(--text-light); font-weight: 600;">
+                                        {{userService.allergies()}}
+                                    </p>
+                                </div>
+                                <div>
+                                    <label style="color: var(--text-muted); font-size: 0.9rem;">Need
+                                        Transportation</label>
+                                    <p style="color: var(--text-light); font-weight: 600;">
+                                        {{userService.needsTransport()}}
+                                    </p>
+                                </div>
+                                <!-- <div>
+                                    <label style="color: var(--text-muted); font-size: 0.9rem;">Public List</label>
+                                    <p style="color: var(--text-light); font-weight: 600;">
+                                        {{userService.publicList()}}
+                                    </p>
+                                </div> -->
+                                <div>
+                                    <label style="color: var(--text-muted); font-size: 0.9rem;">Profile
+                                        Picture</label>
+                                    <img [src]="userService.profilePictureUrl()" alt="Profile Picture"
+                                        [ngStyle]="{'width': '100px', 'height': '100px', 'border-radius': '50%', 'object-fit': 'cover', 'filter': colorConverterService.hexToFilter(userService.altForegroundColor())}">
+                                    @if(userService.privacyPublicProfilePicture() === false){
+                                    <div
+                                        [ngStyle]="{'position': 'relative', 'height': '100%', 'width': '100%', 'background-color': userService.altBackgroundColor()}">
+                                    </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- <h4 style="color: var(--neon-cyan); margin-top: 30px; margin-bottom: 15px;">Links</h4>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                        <a href="#" class="link-btn">GitHub Profile</a>
+                        <a href="#" class="link-btn">LinkedIn</a>
+                        <a href="#" class="link-btn">Portfolio</a>
+                    </div> -->
+                </div>
+            </div>
+
+            <!-- Settings Section -->
+            <div id="settings" class="dashboard-section">
+                <div class="card">
+                    <h3 class="card-title">Settings</h3>
+                    <h4 style="color: var(--neon-cyan); margin-top: 30px; margin-bottom: 10px;">Privacy</h4>
+                    <div>
+                        <div class="setting-item">
+                            <span class="setting-label">Show name on public list</span>
+                            <div id="publicName-toggle"
+                                class="toggle {{userService.privacyPublicName() ? 'active' : ''}}"
+                                (click)="toggleSetting($event)"></div>
+                        </div>
+                        <div class="setting-item">
+                            <span class="setting-label">Show profile picture on public list</span>
+                            <div id="publicProfilePicture-toggle"
+                                class="toggle {{userService.privacyPublicProfilePicture() ? 'active' : ''}}"
+                                (click)="toggleSetting($event)"></div>
+                        </div>
+                    </div>
+
+                    <h4 style="color: var(--neon-cyan); margin-top: 30px; margin-bottom: 10px;">Account</h4>
+                    <div class="setting-item" style="flex-direction: column; align-items: flex-start; gap: 15px;">
+                        <button class="btn btn-secondary" style="width: auto;" (click)="onChangePassword($event)">Change
+                            Password</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="teamCreator" id="teamCreator">
+    <div>
+        <button class="close-btn btn btn-primary" id="closeTeamCreator" (click)="toggleTeamCreator()">✕</button>
+        <form class="team-form" (submit)="onTeamCreate($event)"
+            style="max-width: 500px; animation: fadeInUp 0.8s ease-out 0.2s both;">
+            <div class="form-group">
+                <label for="teamName" class="form-label">Team Name</label>
+                <input type="text" id="teamName" name="teamName" class="form-input" placeholder="Enter your team name"
+                    required>
+            </div>
+            <div class="form-group">
+                <label for="lookingFor" class="form-label">Looking For</label>
+                <textarea id="lookingFor" name="lookingFor" class="form-input"
+                    placeholder="Enter what your team is looking for" required
+                    style="resize: vertical; min-height: 200px;"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="githubRepo" class="form-label">Github Repo Link</label>
+                <input id="githubRepo" type="url" name="githubRepo" class="form-input"
+                    placeholder="Enter your team's GitHub repository link" required>
+                <a href="https://www.youtube.com/watch?v=-RZ03WHqkaY" target="_blank"
+                    style="color: var(--neon-electric-blue); font-size: 0.9rem; margin-top: 5px; display: inline-block;">How
+                    to setup a github repo?</a>
+                <br>
+                <a href="https://www.youtube.com/watch?v=nM_1HsMYH9A" target="_blank"
+                    style="color: var(--neon-electric-blue); font-size: 0.9rem; margin-top: 5px; display: inline-block;">How
+                    to get your repo link?</a>
+            </div>
+            <div class="form-group">
+                <label for="devpostLink" class="form-label">Devpost Link</label>
+                <input id="devpostLink" type="url" name="devpostLink" class="form-input"
+                    placeholder="Enter your team's Devpost link" required>
+                <a href="https://ehacks-2026.devpost.com/" target="_blank"
+                    style="color: var(--neon-electric-blue); font-size: 0.9rem; margin-top: 5px; display: inline-block;">What
+                    is Devpost?</a>
+                <br>
+                <a href="https://www.youtube.com/watch?v=vCa7QFFthfU" target="_blank"
+                    style="color: var(--neon-electric-blue); font-size: 0.9rem; margin-top: 5px; display: inline-block;">How
+                    to enter a Devpost hackathon?</a>
+            </div>
+            <div class="form-group">
+                <label for="requestStatus" class="form-label">Request Status</label>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 5px;">Select whether your team is
+                    open
+                    to new members or closed.</p>
+                <select id="requestStatus" name="requestStatus" class="form-input" required>
+                    <option value="" disabled selected>Select request status</option>
+                    <option value="open">Open</option>
+                    <option value="closed">Closed</option>
+                </select>
+            </div>
+            @if(hasTeam()){
+            <button type="submit" class="form-submit" [disabled]="teamFormSubmitting()">
+                {{ teamFormSubmitting() ? 'Saving...' : 'Save Changes' }}
+            </button>
+            } @else {
+            <button type="submit" class="form-submit" [disabled]="teamFormSubmitting()">
+                {{ teamFormSubmitting() ? 'Creating...' : 'Create Team' }}
+            </button>
+            }
+        </form>
+    </div>
+</div>
+<div class="teamCheckInModal" id="teamCheckInModal">
+    <div class="team-check-in-content">
+        <button class="close-btn btn btn-primary" (click)="toggleTeamCheckInModal()">✕</button>
+        <h3 class="card-title">Team Check-In Manager</h3>
+        <p style="color: var(--text-muted); margin-bottom: 12px;">Select team members to check in or check out.</p>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px;">
+            <button class="btn btn-secondary" type="button" (click)="selectAllTeamCheckInMembers()">Select
+                All</button>
+            <button class="btn btn-secondary" type="button" (click)="deselectAllTeamCheckInMembers()">Deselect
+                All</button>
+        </div>
+
+        <div class="team-check-in-list">
+            @for (member of teamCheckInMembers(); track member.userId) {
+            <label class="team-check-in-row">
+                <input type="checkbox" [checked]="member.selected"
+                    (change)="toggleTeamCheckInMemberSelection(member.userId)">
+                <span>{{member.firstName}} {{member.lastName}}</span>
+                <span class="badge" [ngClass]="member.checkedIn ? 'badge-active' : 'badge-pending'">
+                    {{member.checkedIn ? 'Checked In' : 'Not Checked In'}}
+                </span>
+            </label>
+            }
+        </div>
+
+        <div style="display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap;">
+            <button class="btn btn-primary" type="button" [disabled]="teamCheckInSubmitting()"
+                (click)="submitTeamCheckIn(true)">
+                {{teamCheckInSubmitting() ? 'Processing...' : 'Check In Selected'}}
+            </button>
+            <button class="btn btn-secondary" type="button" [disabled]="teamCheckInSubmitting()"
+                (click)="submitTeamCheckIn(false)">
+                {{teamCheckInSubmitting() ? 'Processing...' : 'Check Out Selected'}}
+            </button>
+        </div>
+    </div>
+</div>
+<div class="profileEditor" id="profileEditor">
+    <div>
+        <button class="close-btn btn btn-primary" id="closeProfileEditor" (click)="editProfileToggle()">✕</button>
+        <form class="profile-form" (submit)="onProfileEdit($event)"
+            style="max-width: 500px; animation: fadeInUp 0.8s ease-out 0.2s both;">
+            <div class="form-group">
+                <label for="firstName" class="form-label">First Name</label>
+                <input type="text" id="firstName" name="firstName" class="form-input"
+                    placeholder="Enter your first name" [value]="userService.firstName()" required>
+            </div>
+            <div class="form-group">
+                <label for="lastName" class="form-label">Last Name</label>
+                <input type="text" id="lastName" name="lastName" class="form-input" placeholder="Enter your last name"
+                    [value]="userService.lastName()" required>
+            </div>
+            <div class="form-group">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" id="email" name="email" class="form-input" placeholder="Enter your email"
+                    [value]="userService.email()" required>
+            </div>
+            <div class="form-group">
+                <label for="school" class="form-label">School</label>
+                <input type="text" id="school" name="school" class="form-input" placeholder="Enter your school"
+                    [value]="userService.school()" required>
+            </div>
+            <div class="form-group  ">
+                <label for="major" class="form-label">Major</label>
+                <input type="text" id="major" name="major" class="form-input" placeholder="Enter your major"
+                    [value]="userService.major()" required>
+            </div>
+            <div class="form-group">
+                <label for="githubUsername" class="form-label">GitHub Username</label>
+                <input type="text" id="githubUsername" name="githubUsername" class="form-input"
+                    placeholder="Enter your GitHub username" [value]="userService.githubUsername()">
+            </div>
+            <div class="form-group">
+                <label for="schoolYear" class="form-label">School Year</label>
+                <input type="text" id="schoolYear" name="schoolYear" class="form-input"
+                    placeholder="Enter your school year" [value]="userService.schoolYear()" required>
+            </div>
+            <div class="form-group">
+                <label for="shirtSize" class="form-label">Shirt Size</label>
+                <select id="shirtSize" name="shirtSize" class="form-input" [value]="userService.shirtSizeId()" required>
+                    <option value="" disabled>Select your shirt size</option>
+                    <option value="1" [selected]="userService.shirtSizeId() === 1">Small (S)</option>
+                    <option value="2" [selected]="userService.shirtSizeId() === 2">Medium (M)</option>
+                    <option value="3" [selected]="userService.shirtSizeId() === 3">Large (L)</option>
+                    <option value="4" [selected]="userService.shirtSizeId() === 4">Extra Large (XL)</option>
+                    <option value="5" [selected]="userService.shirtSizeId() === 5">Double Extra Large (XXL)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="allergies" class="form-label">Allergies</label>
+                <input type="text" id="allergies" name="allergies" class="form-input"
+                    placeholder="Enter any allergies you have" [value]="userService.allergies()" required>
+            </div>
+            <div class="form-group">
+                <label for="needsTransport" class="form-label">Need Transportation</label>
+                <select id="needsTransport" name="needsTransport" class="form-input" required>
+                    <option value="" disabled>Select an option</option>
+                    <option value="true" [selected]="userService.needsTransport() === true">Yes</option>
+                    <option value="false" [selected]="userService.needsTransport() === false">No</option>
+                </select>
+            </div>
+            <!-- <div class="form-group">
+                <label for="publicList" class="form-label">Public List</label>
+                <select id="publicList" name="publicList" class="form-input" required>
+                    <option value="" disabled>Select an option</option>
+                    <option value="true" [selected]="userService.publicList() === true">Yes</option>
+                    <option value="false" [selected]="userService.publicList() === false">No</option>
+                </select>
+            </div> -->
+            <div class="form-group">
+                <label for="profilePicture" class="form-label">Profile Picture</label>
+                <input type="file" id="profilePicture" name="profilePicture" class="form-input" accept="image/*"
+                    style="padding: 8px;">
+            </div>
+            <button type="submit" class="form-submit" id="profile-save-btn">Save Changes</button>
+        </form>
+    </div>
+</div>
+<app-loader></app-loader>

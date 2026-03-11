@@ -1,0 +1,15 @@
+# eHacks 2026 - Robots.txt
+# This file tells search engines which pages to crawl
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /dashboard
+Disallow: /reset-password
+Disallow: /join-team
+
+# Sitemap location
+Sitemap: https://ehacks.cs.siue.edu/sitemap.xml
+
+# Crawl delay (optional, be nice to the server)
+# Crawl-delay: 10

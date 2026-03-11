@@ -1,0 +1,164 @@
+<!-- Starfield Background -->
+<div class="starfield"></div>
+<div class="grid-lines"></div>
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-streaks"></div>
+    <div class="hero-background"></div>
+    <div class="hero-content">
+        <h2 class="hero-title">eHacks 2026</h2>
+        <p class="hero-tagline">Explore. Innovate. Compete.</p>
+        <div class="hero-buttons">
+            <a [routerLink]="['/register']" class="btn btn-primary">Register Now</a>
+            <a href="#details" class="btn btn-secondary">Learn More</a>
+        </div>
+    </div>
+</section>
+
+<!-- Event Details Section -->
+<section class="section" id="details">
+    <h2 class="section-title">Event Details</h2>
+    <div class="details-grid">
+        <div class="detail-card">
+            <h3>📅 When</h3>
+            <p>{{ (eventDetails.eventDate() == '' || eventDetails.eventDate() == null) ? 'TBA' :
+                eventDetails.eventDate() }}</p>
+        </div>
+        <div class="detail-card">
+            <h3>📍 Where</h3>
+            <p>{{ (eventDetails.eventLocation() == '' || eventDetails.eventLocation() == null) ? 'TBA' :
+                eventDetails.eventLocation() }}</p>
+        </div>
+        <div class="detail-card">
+            <h3>🏆 Hosted By</h3>
+            <p>{{ (eventDetails.eventHost() == '' || eventDetails.eventHost() == null) ? 'TBA' :
+                eventDetails.eventHost() }}</p>
+        </div>
+    </div>
+    <!-- Parking links -->
+    <div class="details-grid">
+        <div class="detail-card">
+            <h3>🚗 Parking Options</h3>
+
+            <a href="https://spothero.com/search?kind=address&latitude=38.63144&longitude=-90.19318779999999&search_string=T-REX+Downtown+STL%2C+Washington+Avenue%2C+St.+Louis%2C+MO%2C+USA&starts=2026-03-06T16%3A30&ends=2026-03-08T13%3A00&view=dl"
+                target="_blank" rel="noopener noreferrer">
+                <button class="btn btn-secondary">View Parking Options</button>
+            </a>
+        </div>
+    </div>
+</section>
+<!-- About Section -->
+<section class="section" id="about">
+    <h2 class="section-title">About eHacks 2026</h2>
+    <p class="section-subtitle">eHacks is Southern Illinois University Edwardsville's annual hackathon. It is a 36-hour,
+        weekend long event where participants come together to create innovative projects. eHacks provides a great
+        opportunity for students to learn new skills, network with other students, and have fun! This year, eHacks will
+        take place March 6-8 and will be a fully in person event. Below are some photos from eHacks 2025.</p>
+</section>
+
+<!-- Gallery Section -->
+<section class="section" id="gallery">
+    <h2 class="section-title">Event Gallery</h2>
+    <div class="gallery-container">
+        <button class="gallery-arrow gallery-arrow-prev" (click)="galleryService.getPreviousImageSrc()">❮</button>
+        <div class="gallery-rotary">
+            @if (galleryService.getTotalImages() > 0) {
+            <img [src]="galleryService.getGalleryImage(galleryService.getCurrentIndex())"
+                [alt]="'Gallery Image: ' + (galleryService.getCurrentIndex() + 1)" class="gallery-image" loading="lazy"
+                decoding="async" fetchpriority="low" width="1200" height="800" sizes="(max-width: 768px) 90vw, 800px" />
+            } @else {
+            <div style="padding: 40px; text-align: center; color: var(--text-muted);">
+                <p>Gallery images coming soon...</p>
+            </div>
+            }
+        </div>
+        <button class="gallery-arrow gallery-arrow-next" (click)="galleryService.getNextImageSrc()">❯</button>
+    </div>
+    <div class="gallery-indicators">
+        @for (image of galleryService.getAllImageSrcs(); track i; let i = $index) {
+        <button class="indicator" [class.active]="i === galleryService.getCurrentIndex()"
+            (click)="selectGalleryImage(i)" [attr.aria-label]="'Go to image ' + (i + 1)"></button>
+        }
+    </div>
+</section>
+<!-- Schedule Section -->
+<section class="section" id="schedule">
+    <h2 class="section-title">Event Schedule</h2>
+    <div class="timeline" [class.no-items]="eventDetails.scheduleItems().length == 0">
+        @if (eventDetails.scheduleItems().length == 0) {
+        <p class="no-schedule">Schedule to be announced soon. Stay tuned!</p>
+        } @else {
+        @for (item of eventDetails.scheduleItems(); track $index) {
+        <schedule-timeline-item [title]="item.title" [dateTime]="item.dateTime" [id]="item.id"></schedule-timeline-item>
+        }
+        }
+    </div>
+</section>
+
+<!-- Sponsors Section -->
+<section class="section" id="sponsors">
+    <h2 class="section-title">Our Sponsors</h2>
+    <p class="section-subtitle">Proud partners supporting innovation and creativity</p>
+    <div class="sponsors-grid">
+        @if (eventDetails.sponsorsList().length == 0) {
+        <p class="no-sponsors">No sponsors announced yet. Check back later!</p>
+        } @else {
+        @for (sponsor of eventDetails.sponsorsList(); track $index) {
+        <div class="sponsor-card"
+            [ngStyle]="{'border-color': 'var(--' + sponsor.sponsorLevel + ')', 'box-shadow': '0 0 15px var(--' + sponsor.sponsorLevel + ')'}">
+            <img [src]="sponsor.logoUrl" [alt]="sponsor.name + ' Logo'" class="sponsor-logo" />
+        </div>
+        }
+        }
+    </div>
+    <div class="sponsor-btn-container">
+        <a [routerLink]="['/sponsors']" class="btn btn-primary sponsor-btn">Become a Sponsor</a>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="section" id="faq">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <div class="accordion">
+        @if (eventDetails.faqItems().length == 0) {
+        <p class="no-faq">No FAQs available at the moment. Please check back later!</p>
+        } @else {
+        @for (item of eventDetails.faqItems(); track $index) {
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <span>{{ item.question }}</span>
+                <span class="accordion-toggle">▼</span>
+            </div>
+            <div class="accordion-content">
+                {{ item.answer }}
+            </div>
+        </div>
+        }
+        }
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="section" id="contact">
+    <h2 class="section-title">Get In Touch</h2>
+    <form class="contact-form" (ngSubmit)="sendEmail($event)" #contactForm="ngForm">
+        <div class="form-group">
+            <label for="name" class="form-label">Your Name</label>
+            <input type="text" id="name" name="name" class="form-input" placeholder="Enter your name" required>
+        </div>
+        <div class="form-group">
+            <label for="email" class="form-label">Email Address</label>
+            <input type="email" id="email" name="email" class="form-input" placeholder="Enter your email" required>
+        </div>
+        <div class="form-group">
+            <label for="subject" class="form-label">Subject</label>
+            <input type="text" id="subject" name="subject" class="form-input" placeholder="What's this about?" required>
+        </div>
+        <div class="form-group">
+            <label for="message" class="form-label">Message</label>
+            <textarea id="message" name="message" class="form-textarea" placeholder="Your message here..."
+                required></textarea>
+        </div>
+        <button type="submit" class="form-submit">Send Message</button>
+    </form>
+</section>

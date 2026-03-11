@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Challenge Explanations</title>
+    <style>
+        :root {
+            color-scheme: dark;
+        }
+
+        body {
+            margin: 0;
+            padding: 24px;
+            font-family: Arial, sans-serif;
+            background: #0b1020;
+            color: #d7e0ff;
+            line-height: 1.5;
+        }
+
+        h1,
+        h2 {
+            color: #66f0ff;
+            margin: 0 0 14px;
+        }
+
+        h2 {
+            margin-top: 26px;
+        }
+
+        p,
+        ul {
+            margin-top: 0;
+        }
+
+        code {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 0 4px;
+            border-radius: 4px;
+            font-family: Consolas, Monaco, monospace;
+            color: #9ad6ff;
+        }
+
+        .data-table-wrap {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: auto;
+            margin-bottom: 18px;
+            border: 1px solid rgba(102, 240, 255, 0.25);
+            border-radius: 8px;
+        }
+
+        .data-table {
+            width: max-content;
+            min-width: 1080px;
+            border-collapse: collapse;
+            background: rgba(5, 10, 25, 0.9);
+        }
+
+        .data-table th {
+            background: rgba(102, 240, 255, 0.14);
+            color: #66f0ff;
+            text-align: left;
+            font-weight: 700;
+            border-bottom: 2px solid rgba(102, 240, 255, 0.6);
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 12px 14px;
+            border-bottom: 1px solid rgba(102, 240, 255, 0.16);
+            white-space: nowrap;
+            vertical-align: top;
+        }
+
+        .data-table tr:hover {
+            background: rgba(102, 240, 255, 0.08);
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 14px;
+            }
+
+            .data-table {
+                min-width: 760px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Challenge Explanations And Examples</h1>
+    <p>This document explains every challenge currently defined in <code>lib/achievementsCatalog.js</code> and
+        implemented
+        in <code>lib/checks.js</code>.</p>
+
+    <h2>Notes</h2>
+    <ul>
+        <li>Total challenges: 53</li>
+        <li>Categories: repository, commit, branch, file</li>
+        <li>Hidden challenges are marked with <code>Yes</code> in the <code>Hidden</code> column.</li>
+        <li><code>quality_guardian</code>, <code>documentation_champion</code>, and <code>refactor_champion</code> are
+            repository-aggregate checks based on commit history data.</li>
+    </ul>
+</body>
+
+</html>
+
+<h2>Repository Challenges</h2>
+<div class="data-table-wrap markdown-table-wrap">
+    <table class="data-table markdown-table">
+        <thead>
+            <tr>
+                <th>Key</th>
+                <th>Hidden</th>
+                <th>Points</th>
+                <th>How It Works</th>
+                <th>Pass Example</th>
+                <th>Fail Example</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>typed_architect</code></td>
+                <td>No</td>
+                <td>220</td>
+                <td>Repository has at least 10 <code>.ts</code> files.</td>
+                <td>Repo contains 12 TypeScript files.</td>
+                <td>Repo contains 6 <code>.ts</code> files.</td>
+            </tr>
+            <tr>
+                <td><code>pythonista</code></td>
+                <td>No</td>
+                <td>160</td>
+                <td>Repository has at least 10 <code>.py</code> files.</td>
+                <td>Repo contains 10 Python files.</td>
+                <td>Repo contains 9 <code>.py</code> files.</td>
+            </tr>
+            <tr>
+                <td><code>js_craftsman</code></td>
+                <td>No</td>
+                <td>150</td>
+                <td>Repository has at least 10 <code>.js</code> files.</td>
+                <td>Repo contains 15 JavaScript files.</td>
+                <td>Repo contains 4 <code>.js</code> files.</td>
+            </tr>
+            <tr>
+                <td><code>jvm_builder</code></td>
+                <td>No</td>
+                <td>150</td>
+                <td>Repository has at least 10 <code>.java</code> files.</td>
+                <td>Repo contains 11 Java files.</td>
+                <td>Repo contains 3 <code>.java</code> files.</td>
+            </tr>
+            <tr>
+                <td><code>gopher</code></td>
+                <td>No</td>
+                <td>140</td>
+                <td>Repository has at least 10 <code>.go</code> files.</td>
+                <td>Repo contains 10 Go files.</td>
+                <td>Repo contains 2 <code>.go</code> files.</td>
+            </tr>
+            <tr>
+                <td><code>systems_rustacean</code></td>
+                <td>No</td>
+                <td>200</td>
+                <td>Repository has at least 10 <code>.rs</code> files.</td>
+                <td>Repo contains 13 Rust files.</td>
+                <td>Repo contains 7 <code>.rs</code> files.</td>
+            </tr>
+            <tr>
+                <td><code>cpp_builder</code></td>
+                <td>No</td>
+                <td>140</td>
+                <td>Repository has at least 10 files among <code>.c</code>, <code>.cpp</code>, <code>.h</code>,
+                    <code>.hpp</code>.
+                </td>
+                <td>Repo has 6 <code>.cpp</code> + 4 <code>.h</code>.</td>
+                <td>Repo has 8 matching C/C++ files.</td>
+            </tr>
+            <tr>
+                <td><code>csharp_dev</code></td>
+                <td>No</td>
+                <td>140</td>
+                <td>Repository has at least 10 <code>.cs</code> files.</td>
+                <td>Repo contains 10 C# files.</td>
+                <td>Repo contains 5 <code>.cs</code> files.</td>
+            </tr>
+            <tr>
+                <td><code>rubyist</code></td>
+                <td>No</td>
+                <td>120</td>
+                <td>Repository has at least 10 <code>.rb</code> files.</td>
+                <td>Repo contains 14 Ruby files.</td>
+                <td>Repo contains 1 <code>.rb</code> file.</td>
+            </tr>
+            <tr>
+                <td><code>php_builder</code></td>
+                <td>No</td>
+                <td>100</td>
+                <td>Repository has at least 10 <code>.php</code> files.</td>
+                <td>Repo contains 10 PHP files.</td>
+                <td>Repo contains 9 <code>.php</code> files.</td>
+            </tr>
+            <tr>
+                <td><code>polyglot_builder</code></td>
+                <td>Yes</td>
+                <td>180</td>
+                <td>Distinct language extensions in tracked set are at least 5.</td>
+                <td>Repo includes <code>.js</code>, <code>.ts</code>, <code>.py</code>, <code>.go</code>,
+                    <code>.rs</code>.
+                </td>
+                <td>Repo only uses <code>.js</code> and <code>.ts</code>.</td>
+            </tr>
+            <tr>
+                <td><code>growing_codebase</code></td>
+                <td>Yes</td>
+                <td>210</td>
+                <td>Repository file count is greater than 100.</td>
+                <td>Repo has 132 files.</td>
+                <td>Repo has 100 files exactly.</td>
+            </tr>
+            <tr>
+                <td><code>team_player</code></td>
+                <td>Yes</td>
+                <td>150</td>
+                <td>Repository contributor count is at least 2.</td>
+                <td>Two unique contributors are present.</td>
+                <td>Only one contributor exists.</td>
+            </tr>
+            <tr>
+                <td><code>commit_milestone</code></td>
+                <td>No</td>
+                <td>210</td>
+                <td>Repository commit count is at least 200.</td>
+                <td>Repo has 240 commits.</td>
+                <td>Repo has 199 commits.</td>
+            </tr>
+            <tr>
+                <td><code>final_hour_sprint</code></td>
+                <td>Yes</td>
+                <td>90</td>
+                <td>A commit timestamp is within 2 hours before event end (<code>EVENT_END_TIMESTAMP</code>, fallback
+                    <code>1772982000</code>).
+                </td>
+                <td>Commit at event_end-3600 seconds.</td>
+                <td>Commit at event_end-10800 seconds.</td>
+            </tr>
+            <tr>
+                <td><code>documentation_champion</code></td>
+                <td>Yes</td>
+                <td>160</td>
+                <td>At least 5 commits have message text containing docs keywords (<code>docs</code>,
+                    <code>readme</code>, <code>documentation</code>, etc).
+                </td>
+                <td>5 commits mention docs/readme.</td>
+                <td>4 docs-related commit messages.</td>
+            </tr>
+            <tr>
+                <td><code>quality_guardian</code></td>
+                <td>No</td>
+                <td>170</td>
+                <td>At least 5 commits have message text containing test keywords (<code>test</code>,
+                    <code>coverage</code>, <code>ci</code>, etc).
+                </td>
+                <td>5 commits include <code>test</code>/<code>coverage</code>/<code>ci</code>.</td>
+                <td>3 matching commit messages.</td>
+            </tr>
+            <tr>
+                <td><code>refactor_champion</code></td>
+                <td>No</td>
+                <td>180</td>
+                <td>At least 5 commits in <code>commit_details</code> contain
+                    <code>refactor</code>/<code>cleanup</code>/<code>restructure</code> and have
+                    <code>(additions - deletions) &lt; 50</code>.
+                </td>
+                <td>5 refactor commits with low net additions.</td>
+                <td>5 refactor commits but net additions are 120 each.</td>
+            </tr>
+            <tr>
+                <td><code>balanced_builder</code></td>
+                <td>No</td>
+                <td>150</td>
+                <td>Commit messages across repo touch at least 2 areas among: docs, frontend, backend, data.</td>
+                <td>Messages include <code>docs</code> and <code>backend</code>.</td>
+                <td>Messages only mention <code>frontend</code>.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h2>Commit Challenges</h2>
+<div class="data-table-wrap markdown-table-wrap">
+    <table class="data-table markdown-table">
+        <thead>
+            <tr>
+                <th>Key</th>
+                <th>Hidden</th>
+                <th>Points</th>
+                <th>How It Works</th>
+                <th>Pass Example</th>
+                <th>Fail Example</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>feature_builder</code></td>
+                <td>Yes</td>
+                <td>160</td>
+                <td>Commit message starts with <code>feat:</code>.</td>
+                <td><code>feat: add user profile</code></td>
+                <td><code>feature: add user profile</code></td>
+            </tr>
+            <tr>
+                <td><code>bug_slayer</code></td>
+                <td>Yes</td>
+                <td>120</td>
+                <td>Commit message contains <code>fix</code> anywhere (case-insensitive).</td>
+                <td><code>chore: fix null pointer in parser</code></td>
+                <td><code>chore: patch parser</code></td>
+            </tr>
+            <tr>
+                <td><code>refactor_specialist</code></td>
+                <td>No</td>
+                <td>130</td>
+                <td>Commit message contains <code>refactor</code> (case-insensitive).</td>
+                <td><code>refactor: split services</code></td>
+                <td><code>cleanup: split services</code></td>
+            </tr>
+            <tr>
+                <td><code>breaking_changes</code></td>
+                <td>No</td>
+                <td>200</td>
+                <td>Commit message contains literal <code>BREAKING CHANGE</code>.</td>
+                <td><code>feat!: auth rewrite</code><br><br><code>BREAKING CHANGE: token format changed</code></td>
+                <td><code>feat!: auth rewrite</code> without that text</td>
+            </tr>
+            <tr>
+                <td><code>commit_stylist</code></td>
+                <td>No</td>
+                <td>100</td>
+                <td>Structured commits ratio for repo is at least 0.8 (<code>feat:</code>, <code>fix:</code>,
+                    <code>refactor:</code>, <code>docs:</code>, <code>test:</code>, <code>chore:</code>).
+                </td>
+                <td>80 of 100 commits use structured prefixes.</td>
+                <td>60 of 100 commits structured.</td>
+            </tr>
+            <tr>
+                <td><code>milestone_contributor</code></td>
+                <td>No</td>
+                <td>140</td>
+                <td>Actor has at least 10 structured commits in repo.</td>
+                <td>Same user authored 10 <code>feat:</code>/<code>fix:</code> style commits.</td>
+                <td>User authored 9 structured commits.</td>
+            </tr>
+            <tr>
+                <td><code>rapid_iteration</code></td>
+                <td>Yes</td>
+                <td>110</td>
+                <td>Actor has 5 commits where first and fifth are within 6 hours.</td>
+                <td>5 commits in a 2-hour burst.</td>
+                <td>5 commits spread across 2 days.</td>
+            </tr>
+            <tr>
+                <td><code>merge_maker</code></td>
+                <td>No</td>
+                <td>100</td>
+                <td>Actor has at least 1 merged PR.</td>
+                <td>User authored a merged PR.</td>
+                <td>User has no merged PRs.</td>
+            </tr>
+            <tr>
+                <td><code>integration_expert</code></td>
+                <td>No</td>
+                <td>180</td>
+                <td>Actor has at least 10 merged PRs.</td>
+                <td>User has 12 merged PRs.</td>
+                <td>User has 4 merged PRs.</td>
+            </tr>
+            <tr>
+                <td><code>large_scale_contributor</code></td>
+                <td>No</td>
+                <td>220</td>
+                <td>Either commit delta or PR delta (<code>additions + deletions</code>) is at least 500.</td>
+                <td>Commit has 620 additions.</td>
+                <td>Commit has 120 additions and 20 deletions.</td>
+            </tr>
+            <tr>
+                <td><code>focused_contributor</code></td>
+                <td>No</td>
+                <td>100</td>
+                <td>Commit touches one top-level directory, or PR changed files all share one root directory.</td>
+                <td>All changed files under <code>src/</code>.</td>
+                <td>Files changed in <code>src/</code>, <code>docs/</code>, and <code>scripts/</code>.</td>
+            </tr>
+            <tr>
+                <td><code>lightning_merge</code></td>
+                <td>No</td>
+                <td>140</td>
+                <td>PR merged within 2 hours of opening.</td>
+                <td>Opened 10:00, merged 11:15.</td>
+                <td>Opened 10:00, merged 14:30.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h2>Branch Challenges</h2>
+<div class="data-table-wrap markdown-table-wrap">
+    <table class="data-table markdown-table">
+        <thead>
+            <tr>
+                <th>Key</th>
+                <th>Hidden</th>
+                <th>Points</th>
+                <th>How It Works</th>
+                <th>Pass Example</th>
+                <th>Fail Example</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>branch_creator</code></td>
+                <td>No</td>
+                <td>70</td>
+                <td>Actor created first non-default branch for repo (not main/master).</td>
+                <td>First created branch is <code>feature/login</code>.</td>
+                <td>Creating branch after others already exist.</td>
+            </tr>
+            <tr>
+                <td><code>feature_flow</code></td>
+                <td>Yes</td>
+                <td>90</td>
+                <td>Branch name starts with <code>feature/</code>.</td>
+                <td><code>feature/JIRA-101-login</code></td>
+                <td><code>feat/JIRA-101-login</code></td>
+            </tr>
+            <tr>
+                <td><code>hotfix_hero</code></td>
+                <td>No</td>
+                <td>90</td>
+                <td>Branch name starts with <code>hotfix/</code>.</td>
+                <td><code>hotfix/urgent-null-check</code></td>
+                <td><code>fix/urgent-null-check</code></td>
+            </tr>
+            <tr>
+                <td><code>release_engineer</code></td>
+                <td>No</td>
+                <td>120</td>
+                <td>Branch name starts with <code>release/</code>.</td>
+                <td><code>release/v1.0.0</code></td>
+                <td><code>rel/v1.0.0</code></td>
+            </tr>
+            <tr>
+                <td><code>ticket_tracker</code></td>
+                <td>Yes</td>
+                <td>80</td>
+                <td>Branch name contains <code>[A-Z]+-\d+</code> pattern.</td>
+                <td><code>feature/JIRA-123-auth-flow</code></td>
+                <td><code>feature/jira-123-auth-flow</code></td>
+            </tr>
+            <tr>
+                <td><code>naming_master</code></td>
+                <td>No</td>
+                <td>80</td>
+                <td>Naming convention signal passes based on branch prefixes + commit prefixes + separator/case
+                    frequency.</td>
+                <td>Multiple branches use consistent <code>feature/</code> and commits use <code>feat:</code>
+                    repeatedly.</td>
+                <td>Naming is random with no repeated pattern signal.</td>
+            </tr>
+            <tr>
+                <td><code>branch_strategist</code></td>
+                <td>No</td>
+                <td>130</td>
+                <td>Actor has created at least 5 branches in repo.</td>
+                <td>Same user created 6 branches.</td>
+                <td>User created 2 branches.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h2>File Challenges</h2>
+<div class="data-table-wrap markdown-table-wrap">
+    <table class="data-table markdown-table">
+        <thead>
+            <tr>
+                <th>Key</th>
+                <th>Hidden</th>
+                <th>Points</th>
+                <th>How It Works</th>
+                <th>Pass Example</th>
+                <th>Fail Example</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>project_starter</code></td>
+                <td>Yes</td>
+                <td>50</td>
+                <td>Repository has <code>README.md</code>.</td>
+                <td>Root <code>README.md</code> exists.</td>
+                <td>No <code>README.md</code> file.</td>
+            </tr>
+            <tr>
+                <td><code>licensed_and_legit</code></td>
+                <td>No</td>
+                <td>60</td>
+                <td>Repository has a file whose name starts with <code>license</code> (case-insensitive).</td>
+                <td><code>LICENSE</code> exists.</td>
+                <td>No license file present.</td>
+            </tr>
+            <tr>
+                <td><code>contributor_friendly</code></td>
+                <td>No</td>
+                <td>60</td>
+                <td>Repository has <code>CONTRIBUTING.md</code>.</td>
+                <td><code>CONTRIBUTING.md</code> exists.</td>
+                <td>Missing contributing guide.</td>
+            </tr>
+            <tr>
+                <td><code>documented_intent</code></td>
+                <td>Yes</td>
+                <td>70</td>
+                <td>README text includes onboarding terms: <code>getting started</code>, <code>onboarding</code>,
+                    <code>quick start</code>, or <code>setup</code>.
+                </td>
+                <td>README has <code>## Getting Started</code>.</td>
+                <td>README has no onboarding/setup terms.</td>
+            </tr>
+            <tr>
+                <td><code>demo_ready</code></td>
+                <td>No</td>
+                <td>120</td>
+                <td>README includes <code>demo</code> or <code>pitch</code> (case-insensitive).</td>
+                <td>README section: <code>## Demo</code>.</td>
+                <td>README has no demo/pitch mention.</td>
+            </tr>
+            <tr>
+                <td><code>setup_wizard</code></td>
+                <td>Yes</td>
+                <td>110</td>
+                <td>README includes install/run command patterns (<code>npm install</code>, <code>npm run</code>,
+                    <code>docker run</code>, etc).
+                </td>
+                <td>README contains <code>npm install</code> and <code>npm run dev</code>.</td>
+                <td>README only describes architecture conceptually.</td>
+            </tr>
+            <tr>
+                <td><code>test_ready</code></td>
+                <td>No</td>
+                <td>130</td>
+                <td>Repo tree contains <code>/tests</code> or <code>/__tests__</code> directory path.</td>
+                <td>File path like <code>tests/unit/foo.test.js</code>.</td>
+                <td>No test directories exist.</td>
+            </tr>
+            <tr>
+                <td><code>test_contributor</code></td>
+                <td>No</td>
+                <td>120</td>
+                <td>Current commit changes any file under <code>tests</code> or <code>__tests__</code>.</td>
+                <td>Commit modifies <code>tests/api.test.js</code>.</td>
+                <td>Commit only modifies <code>src/app.js</code>.</td>
+            </tr>
+            <tr>
+                <td><code>documentation_advocate</code></td>
+                <td>No</td>
+                <td>80</td>
+                <td>Current commit changes docs path (<code>docs/</code>) or any <code>.md</code> file.</td>
+                <td>Commit updates <code>docs/guide.md</code>.</td>
+                <td>Commit changes only <code>.js</code> and <code>.json</code>.</td>
+            </tr>
+            <tr>
+                <td><code>dependency_manager</code></td>
+                <td>Yes</td>
+                <td>110</td>
+                <td>Current commit changes dependency manifest (<code>package.json</code>, lock files,
+                    <code>requirements.txt</code>, <code>pom.xml</code>, etc).
+                </td>
+                <td>Commit modifies <code>package.json</code>.</td>
+                <td>Commit does not touch any manifest file.</td>
+            </tr>
+            <tr>
+                <td><code>container_captain</code></td>
+                <td>No</td>
+                <td>130</td>
+                <td>Current commit changes a <code>Dockerfile</code>.</td>
+                <td>Commit updates root <code>Dockerfile</code>.</td>
+                <td>No Dockerfile touched in commit.</td>
+            </tr>
+            <tr>
+                <td><code>full_stack_commit</code></td>
+                <td>No</td>
+                <td>150</td>
+                <td>Commit touches at least 3 distinct file extensions.</td>
+                <td>Commit changes <code>.js</code>, <code>.md</code>, and <code>.sql</code>.</td>
+                <td>Commit only changes <code>.js</code> files.</td>
+            </tr>
+            <tr>
+                <td><code>heavy_lifter</code></td>
+                <td>No</td>
+                <td>170</td>
+                <td>Commit additions are at least 500 lines.</td>
+                <td>Commit adds 620 lines.</td>
+                <td>Commit adds 180 lines.</td>
+            </tr>
+            <tr>
+                <td><code>code_cleaner</code></td>
+                <td>No</td>
+                <td>160</td>
+                <td>Commit deletions are at least 300 lines.</td>
+                <td>Commit removes 320 lines.</td>
+                <td>Commit removes 120 lines.</td>
+            </tr>
+            <tr>
+                <td><code>smoke_test</code></td>
+                <td>No</td>
+                <td>100</td>
+                <td>Current commit changes any file under <code>tests</code> or <code>__tests__</code>.</td>
+                <td>Commit touches <code>__tests__/health.test.js</code>.</td>
+                <td>Commit has no test directory changes.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h2>Quick Test Recipe</h2>
+<ul>
+    <li>Use branch name <code>feature/JIRA-123-challenge-pack</code> to hit <code>feature_flow</code> and
+        <code>ticket_tracker</code>.
+    </li>
+    <li>Use commit message <code>feat: fix refactor docs test challenge pack</code> plus a <code>BREAKING CHANGE</code>
+        footer.</li>
+    <li>Include changes to <code>Dockerfile</code>, <code>package.json</code>, docs (<code>.md</code>), and tests
+        directories.</li>
+    <li>Add one large file (500+ lines) for <code>heavy_lifter</code>.</li>
+    <li>Create at least 5 structured commits by the same actor to build toward <code>rapid_iteration</code> and
+        <code>milestone_contributor</code>.
+    </li>
+</ul>

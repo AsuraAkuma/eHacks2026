@@ -1,0 +1,80 @@
+<section class="section judge-portal-section">
+    <div class="admin-container judge-portal-container">
+        <aside class="admin-sidebar">
+            <h3>Judge Panel</h3>
+            <div class="admin-menu">
+                <button class="admin-link active" type="button">Evaluation</button>
+                <button class="admin-link" type="button" (click)="onJudgeLogout()"
+                    style="margin-top: 20px; background: var(--neon-magenta);">Logout</button>
+            </div>
+        </aside>
+
+        <div class="admin-content">
+            <div class="admin-section active">
+                <div class="admin-card">
+                    <div class="judge-header-row">
+                        <h2 class="admin-title">Team Evaluation</h2>
+                        <button id="toggle-team-status-btn" class="btn btn-secondary" type="button"
+                            (click)="toggleTeamStatusPanel()">
+                            Show Judged Status
+                        </button>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="judge-team-select">Select Team</label>
+                        <select id="judge-team-select" class="form-input" (change)="onTeamSelectionChange($event)">
+                            <option value="">Select a team</option>
+                        </select>
+                        <p id="judge-loading-teams" class="judge-helper-text" style="display: none;">Loading teams...
+                        </p>
+                        <p id="judge-no-teams" class="judge-helper-text" style="display: none;">No teams available
+                            to judge right now.</p>
+                    </div>
+
+                    <div id="judge-status-panel" class="judge-status-grid" style="display: none;">
+                        <div class="judge-status-card judged">
+                            <h4>Judged (Final)</h4>
+                            <div id="judge-status-judged-list"></div>
+                        </div>
+                        <div class="judge-status-card not-judged">
+                            <h4>Not Judged</h4>
+                            <div id="judge-status-not-judged-list"></div>
+                        </div>
+                    </div>
+
+                    <p id="judge-no-category" class="judge-warning" style="display: none;">
+                        This team has no project category assigned yet. An admin must
+                        set
+                        the category before judging.</p>
+
+                    <p id="judge-loading-questions" class="judge-helper-text" style="display: none;">
+                        Loading questions...</p>
+
+                    <p id="judge-no-questions" class="judge-helper-text" style="display: none;">
+                        No questions are configured for this category yet.</p>
+
+                    <div id="judge-question-form" style="display: none;">
+                        <div id="judge-question-list"></div>
+
+                        <div class="form-group judge-comments-group">
+                            <label class="form-label" for="judge-comments">Additional Comments</label>
+                            <textarea id="judge-comments" class="form-textarea" rows="5"
+                                placeholder="Add optional feedback for this team"></textarea>
+                        </div>
+
+                        <div class="judge-actions-row">
+                            <button id="judge-save-draft-btn" class="btn btn-secondary" type="button"
+                                (click)="onSaveDraft()">
+                                Save Draft
+                            </button>
+                            <button id="judge-submit-final-btn" class="btn btn-primary" type="button"
+                                (click)="onSubmitFinal()">
+                                Submit Final
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

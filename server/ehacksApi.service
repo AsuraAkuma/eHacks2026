@@ -1,0 +1,27 @@
+[Unit]
+Description=eHacks 2026 Server Docker Container
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/home/asura/eHacks2026/server
+ExecStartPre=docker-compose down
+ExecStart=docker-compose up -d
+ExecStop=docker-compose down
+Restart=on-failure
+RestartSec=10s
+TimeoutStartSec=300
+TimeoutStopSec=60
+User=root
+Group=root
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=ehacks-docker
+
+[Install]
+WantedBy=multi-user.target

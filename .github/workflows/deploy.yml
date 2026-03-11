@@ -1,0 +1,223 @@
+name: Deploy
+
+on:
+  workflow_run:
+    workflows:
+      - CI
+    types:
+      - completed
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  deploy-backend:
+    name: deploy-backend
+    runs-on: ubuntu-latest
+    environment: production
+    if: github.event.workflow_run.conclusion == 'success'
+    steps:
+      - name: Validate backend deploy secrets
+        env:
+          BACKEND_DEPLOY_HOST: ${{ secrets.BACKEND_DEPLOY_HOST }}
+          BACKEND_DEPLOY_USER: ${{ secrets.BACKEND_DEPLOY_USER }}
+          BACKEND_DEPLOY_SSH_KEY: ${{ secrets.BACKEND_DEPLOY_SSH_KEY }}
+          BACKEND_DEPLOY_PATH: ${{ secrets.BACKEND_DEPLOY_PATH }}
+        run: |
+          set -euo pipefail
+          for key in BACKEND_DEPLOY_HOST BACKEND_DEPLOY_USER BACKEND_DEPLOY_SSH_KEY BACKEND_DEPLOY_PATH; do
+            if [ -z "${!key}"; then
+              echo "Missing required secret: $key"
+              exit 1
+            fi
+          done
+
+      - name: Deploy backend via SSH (key auth)
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.BACKEND_DEPLOY_HOST }}
+          username: ${{ secrets.BACKEND_DEPLOY_USER }}
+          key: ${{ secrets.BACKEND_DEPLOY_SSH_KEY }}
+          passphrase: ${{ secrets.BACKEND_DEPLOY_SSH_PASSPHRASE }}
+          debug: true
+          script_stop: true
+          script: |
+            set -eo pipefail
+            trap 'echo "Deploy failed at line ${LINENO}: ${BASH_COMMAND}"' ERR
+
+            REMOTE_USER="${USER:-$(id -un 2>/dev/null || echo unknown)}"
+            REMOTE_HOME="${HOME:-/home/${REMOTE_USER}}"
+
+            TARGET_DIR_RAW="${{ secrets.BACKEND_DEPLOY_PATH }}"
+            # Normalize potential copy/paste artifacts from secrets (trailing CR/LF/spaces).
+            TARGET_DIR="$(printf '%s' "${TARGET_DIR_RAW}" | tr -d '\r' | sed 's/[[:space:]]*$//')"
+
+            echo "Backend deploy target: ${TARGET_DIR}"
+
+            DEPLOY_DIR=""
+            if [ -n "${TARGET_DIR}" ] && [ -d "${TARGET_DIR}" ]; then
+              DEPLOY_DIR="${TARGET_DIR}"
+              echo "Using configured backend path: ${DEPLOY_DIR}"
+            else
+              echo "Configured backend deploy path is missing/unusable, trying common fallback paths."
+              for candidate in \
+                "${REMOTE_HOME}/eHacks2026/server" \
+                "${REMOTE_HOME}/eHacks2026" \
+                "/home/${REMOTE_USER}/eHacks2026/server" \
+                "/home/${REMOTE_USER}/eHacks2026" \
+                "/opt/eHacks2026/server" \
+                "/opt/eHacks2026"; do
+                if [ -d "${candidate}" ]; then
+                  DEPLOY_DIR="${candidate}"
+                  echo "Using fallback backend path: ${DEPLOY_DIR}"
+                  break
+                fi
+              done
+            fi
+
+            if [ -z "${DEPLOY_DIR}" ]; then
+              echo "Could not resolve backend deployment directory."
+              echo "HOME=${REMOTE_HOME} USER=${REMOTE_USER}"
+              ls -la "${REMOTE_HOME}" || true
+              exit 1
+            fi
+
+            cd "${DEPLOY_DIR}"
+            echo "Entered deploy directory: $PWD"
+
+            echo "Skipping git refresh in SSH deploy to avoid shell/script_stop false failures."
+            echo "Deploying from files currently present in ${DEPLOY_DIR}."
+
+            # Support both direct server directory deploys and repo-root deploy paths.
+            if [ ! -f Dockerfile ]; then
+              if [ -d server ]; then
+                if [ -f server/Dockerfile ]; then
+                  echo "Detected backend assets under ./server; switching to $PWD/server"
+                  cd server
+                fi
+              fi
+            fi
+
+            if [ ! -f Dockerfile ]; then
+              echo "No Dockerfile found in $PWD"
+              exit 1
+            fi
+            echo "Dockerfile found in: $PWD"
+
+            # Choose docker command with optional sudo fallback.
+            if docker info >/dev/null 2>&1; then
+              DOCKER_CMD="docker"
+            elif sudo -n docker info >/dev/null 2>&1; then
+              DOCKER_CMD="sudo docker"
+            else
+              echo "Docker is unavailable for this user (with or without passwordless sudo)."
+              exit 1
+            fi
+
+            # Support both legacy docker-compose and modern docker compose.
+            if command -v docker-compose >/dev/null 2>&1; then
+              if docker-compose version >/dev/null 2>&1; then
+                COMPOSE_CMD="docker-compose"
+              elif sudo -n docker-compose version >/dev/null 2>&1; then
+                COMPOSE_CMD="sudo docker-compose"
+              else
+                echo "docker-compose exists but is not executable by this user."
+                exit 1
+              fi
+            elif ${DOCKER_CMD} compose version >/dev/null 2>&1; then
+              COMPOSE_CMD="${DOCKER_CMD} compose"
+            else
+              echo "No Compose command found. Install docker-compose or Docker Compose plugin."
+              exit 1
+            fi
+
+            if [ ! -f docker-compose.yml ] && [ ! -f compose.yml ] && [ ! -f compose.yaml ]; then
+              echo "No compose file found in $PWD"
+              exit 1
+            fi
+            echo "Using compose command: ${COMPOSE_CMD}"
+
+            echo "Building backend image..."
+            ${DOCKER_CMD} build .
+
+            echo "Stopping existing backend containers..."
+            ${COMPOSE_CMD} down || true
+
+            echo "Starting backend containers..."
+            ${COMPOSE_CMD} up -d
+
+            echo "Backend deployment completed successfully."
+
+  deploy-frontend:
+    name: deploy-frontend
+    runs-on: ubuntu-latest
+    environment: production
+    if: github.event.workflow_run.conclusion == 'success'
+    needs:
+      - deploy-backend
+    steps:
+      - name: Validate frontend deploy secrets
+        env:
+          FRONTEND_DEPLOY_HOST: ${{ secrets.FRONTEND_DEPLOY_HOST }}
+          FRONTEND_DEPLOY_PORT: ${{ secrets.FRONTEND_DEPLOY_PORT }}
+          FRONTEND_DEPLOY_USER: ${{ secrets.FRONTEND_DEPLOY_USER }}
+          FRONTEND_DEPLOY_PASSWORD: ${{ secrets.FRONTEND_DEPLOY_PASSWORD }}
+          FRONTEND_DEPLOY_PATH: ${{ secrets.FRONTEND_DEPLOY_PATH }}
+        run: |
+          set -euo pipefail
+          for key in FRONTEND_DEPLOY_HOST FRONTEND_DEPLOY_PORT FRONTEND_DEPLOY_USER FRONTEND_DEPLOY_PASSWORD FRONTEND_DEPLOY_PATH; do
+            if [ -z "${!key}"; then
+              echo "Missing required secret: $key"
+              exit 1
+            fi
+          done
+
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+
+      - name: Use npm 11.11.0
+        run: npm install -g npm@11.11.0
+
+      - name: Install frontend dependencies
+        run: cd website && npm ci
+
+      - name: Build frontend
+        run: cd website && npm run build
+
+      - name: Install sshpass
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y sshpass
+
+      - name: Sync frontend files to host (tar over SSH, in-place deploy)
+        env:
+          SSHPASS: ${{ secrets.FRONTEND_DEPLOY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          REMOTE_DEPLOY_CMD='set -euo pipefail; TEMP_DIR=$(mktemp -d /tmp/ehacks-frontend.XXXXXX); cleanup() { rm -rf "$TEMP_DIR"; }; trap cleanup EXIT; tar -xzf - -C "$TEMP_DIR"; sudo -n mkdir -p "$DEPLOY_PATH"; sudo -n chown -R "$DEPLOY_USER:root" "$DEPLOY_PATH"; sudo -n find "$DEPLOY_PATH" -mindepth 1 -maxdepth 1 -exec rm -rf {} +; sudo -n cp -a "$TEMP_DIR/." "$DEPLOY_PATH/"; if [ -f "$DEPLOY_PATH/index.csr.html" ]; then sudo -n mv "$DEPLOY_PATH/index.csr.html" "$DEPLOY_PATH/index.html"; fi; sudo -n chmod -R 755 "$DEPLOY_PATH"; sudo -n chown -R root:root "$DEPLOY_PATH"'
+          for attempt in 1 2 3; do
+            if tar -czf - -C website/dist/eHacks_2026/browser/ . \
+              | sshpass -e ssh \
+                  -p "${{ secrets.FRONTEND_DEPLOY_PORT }}" \
+                  -o StrictHostKeyChecking=no \
+                  -o ConnectTimeout=15 \
+                  "${{ secrets.FRONTEND_DEPLOY_USER }}@${{ secrets.FRONTEND_DEPLOY_HOST }}" \
+                  "DEPLOY_PATH='${{ secrets.FRONTEND_DEPLOY_PATH }}' DEPLOY_USER='${{ secrets.FRONTEND_DEPLOY_USER }}' bash -lc '$REMOTE_DEPLOY_CMD'"; then
+              echo "Frontend sync succeeded on attempt ${attempt}."
+              exit 0
+            fi
+            echo "Frontend sync attempt ${attempt} failed."
+            sleep 5
+          done
+          echo "Frontend sync failed after 3 attempts."
+          exit 1

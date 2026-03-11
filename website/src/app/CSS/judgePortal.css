@@ -1,0 +1,104 @@
+.judge-portal-section {
+    padding-bottom: 80px;
+}
+
+.judge-portal-container {
+    width: 100%;
+}
+
+.judge-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.judge-header-row .admin-title {
+    margin-bottom: 0;
+}
+
+.judge-status-grid {
+    margin-bottom: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.judge-status-card {
+    border-radius: 8px;
+    padding: 12px;
+}
+
+.judge-status-card.judged {
+    border: 1px solid var(--neon-cyan);
+}
+
+.judge-status-card.not-judged {
+    border: 1px solid var(--neon-electric-blue);
+}
+
+.judge-status-card h4 {
+    margin-bottom: 8px;
+}
+
+.judge-status-card.judged h4 {
+    color: var(--neon-cyan);
+}
+
+.judge-status-card.not-judged h4 {
+    color: var(--neon-electric-blue);
+}
+
+.judge-status-team {
+    color: var(--text-light);
+    margin-bottom: 6px;
+}
+
+.judge-status-empty {
+    color: var(--text-muted);
+}
+
+.judge-warning {
+    color: var(--text-muted);
+}
+
+.judge-helper-text {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-top: 8px;
+}
+
+.judge-question-description {
+    color: var(--text-muted);
+    margin-top: 6px;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.judge-comments-group {
+    margin-top: 20px;
+}
+
+.judge-actions-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+    .judge-status-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .judge-header-row .btn {
+        width: 100%;
+        max-width: none;
+    }
+
+    .judge-actions-row {
+        flex-direction: column;
+    }
+}

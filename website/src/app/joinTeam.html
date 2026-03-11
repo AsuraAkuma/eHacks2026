@@ -1,0 +1,13 @@
+<section class="section join-team">
+    <div class="card">
+        <h2 class="card-title" id="teamName">{{teamName()}}</h2>
+        <p id="teamDescription">You will be joining a team that needs:</p>
+
+        <div id="teamLookingFor" class="team-looking-for">{{teamLookingFor()}}</div>
+
+        <div style="display:flex; justify-content:flex-end; margin-top:18px;">
+            <button class="btn btn-secondary accept-invite-btn" id="accept-invite-btn" (click)="requestToJoin()">Request
+                to Join</button>
+        </div>
+    </div>
+</section>

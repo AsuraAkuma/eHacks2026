@@ -1,0 +1,47 @@
+.notification {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    margin-left: 20px;
+    background: var(--bg-dark-space);
+    color: var(--text-light);
+    padding: 15px 25px;
+    border-radius: 5px;
+    z-index: 1000;
+    border: 2px solid var(--neon-cyan);
+    box-shadow: 0 0 30px rgba(0, 255, 224, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+.notification.success {
+    background-color: var(--bg-success-green);
+    box-shadow: 0 0 20px var(--success-green);
+    border-color: var(--success-green);
+    /* Green */
+}
+
+.notification.error {
+    background-color: var(--bg-error-red);
+    box-shadow: 0 0 20px var(--error-red);
+    border-color: var(--error-red);
+    /* Red */
+}
+
+.notification.info {
+    background-color: var(--bg-info-blue);
+    box-shadow: 0 0 20px var(--info-blue);
+    border-color: var(--info-blue);
+    /* Blue */
+}
+
+.notification.warning {
+    background-color: var(--bg-warning-orange);
+    box-shadow: 0 0 20px var(--warning-orange);
+    border-color: var(--warning-orange);
+    /* Orange */
+}
+
+.notification p {
+    margin: 0;
+    font-size: 18px;
+}

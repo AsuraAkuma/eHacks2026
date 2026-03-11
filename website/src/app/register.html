@@ -1,0 +1,151 @@
+<section class="section" style="padding-top: 140px; min-height: 100vh;">
+    <h2 class="section-title">Registration</h2>
+    <p class="section-subtitle">Join eHacks 2026 - Fill out the form below to get started</p>
+
+    <form class="contact-form" novalidate (submit)="onRegisterSubmit($event)" style="max-width: 700px;">
+        <div class="form-group">
+            <label for="email" class="form-label">Email Address *</label>
+            <input type="email" id="email" name="email" class="form-input" placeholder="your.email@example.com"
+                required>
+        </div>
+        <div class="form-group">
+            <label for="password" class="form-label">Password *</label>
+            <input type="password" id="password" name="password" class="form-input" placeholder="Enter your password"
+                minlength="8" maxlength="32" required>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+            <div class="form-group">
+                <label for="firstName" class="form-label">First Name *</label>
+                <input type="text" id="firstName" name="firstName" class="form-input" placeholder="John" required>
+            </div>
+            <div class="form-group">
+                <label for="lastName" class="form-label">Last Name *</label>
+                <input type="text" id="lastName" name="lastName" class="form-input" placeholder="Doe" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="school" class="form-label">School *</label>
+            <input type="text" id="school" name="school" class="form-input" placeholder="Saint Louis University"
+                required>
+        </div>
+        @if (!eventDetails.isShirtOrderClosed()) {
+        <p style="color: var(--text-muted); font-size: 0.9em;">Shirt size orders are open until February 15
+            12:00 AM UTC</p>
+        }
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+
+            @if (eventDetails.isShirtOrderClosed()) {
+            <div class="form-group">
+                <p style="color: var(--text-muted); font-size: 0.9em;">Note: Shirt size orders have closed</p>
+            </div>
+            } @else {
+            <div class="form-group">
+                <label for="shirtSize" class="form-label">Shirt Size *</label>
+                <select id="shirtSize" name="shirtSize" class="form-input" required>
+                    <option value="">Select Size</option>
+                    <option value="1">Small (S)</option>
+                    <option value="2">Medium (M)</option>
+                    <option value="3">Large (L)</option>
+                    <option value="4">Extra Large (XL)</option>
+                    <option value="5">2XL</option>
+                </select>
+            </div>
+            }
+            <div class="form-group">
+                <label for="schoolYear" class="form-label">School Year *</label>
+                <select id="schoolYear" name="schoolYear" class="form-input" required>
+                    <option value="">Select Year</option>
+                    <option value="freshman">Freshman</option>
+                    <option value="sophomore">Sophomore</option>
+                    <option value="junior">Junior</option>
+                    <option value="senior">Senior</option>
+                    <option value="graduate">Graduate</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="major" class="form-label">Major/Field of Study *</label>
+            <input type="text" id="major" name="major" class="form-input"
+                placeholder="Computer Science, Engineering, etc." required>
+        </div>
+        <div class="form-group">
+            <label for="githubUsername" class="form-label">GitHub Username</label>
+            <input type="text" id="githubUsername" name="githubUsername" class="form-input"
+                placeholder="your-github-handle">
+        </div>
+        <div class="form-group">
+            @if(eventDetails.isTransportAvailable()) {
+            <p style="color: var(--neon-pink);">Disclaimer: Parking is not guranteed as there is a scheduled event
+                nearby.<br>Transportation assistance is available on a first-come, first-served basis. We only have
+                50 total spots for transportation assistance. If you require transportation assistance, please check the
+                box below to request it.
+            </p>
+            <label for="transportation" style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                <input type="checkbox" id="transportation" name="transportation"
+                    style="width: 20px; height: 20px; cursor: pointer;">
+                <span>I need transportation assistance</span>
+            </label>
+            } @else {
+            <p style="color: var(--text-muted); font-size: 0.9em;">Note: Transportation assistance requests are no
+                longer available as the maximum number of requests has been reached.</p>
+            }
+        </div>
+        <div class="form-group">
+            <label for="allergies" class="form-label">Dietary Restrictions/Allergies</label>
+            <textarea id="allergies" name="allergies" class="form-textarea"
+                placeholder="Please list any dietary restrictions or allergies (e.g., vegetarian, nut allergy, gluten-free)"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="resume" class="form-label">Resume (PDF, DOC, DOCX)</label>
+            <input type="file" id="resume" name="resume" class="form-input" accept=".pdf,.doc,.docx"
+                style="padding: 8px;">
+        </div>
+
+        <!-- <div class="form-group">
+            <label for="publicList" style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                <input type="checkbox" id="publicList" name="publicList" checked
+                    style="width: 20px; height: 20px; cursor: pointer;">
+                <span>List me on the public participants page</span>
+            </label>
+        </div> -->
+        <div class="terms-container">
+            <label class="terms-label">
+                <div style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input type="checkbox" id="terms" name="terms" tabindex="0"
+                        style="width:20px; height:20px; cursor:pointer;">
+                    <span>I agree to the below terms and conditions *</span>
+                </div>
+                <details class="terms-details" (toggle)="onDetailsToggle($event)">
+                    <!-- <summary class="terms-arrow">▾</summary> -->
+                    <div class="terms-content">
+                        <p>By registering, you are agreeing to the following:
+                            <br><br>
+                            I acknowledge that professional photographs taken of participants during eHacks may be
+                            included in
+                            eHacks publications, news releases, articles, or any other eHacks communications and/or
+                            websites.
+                            <br><br>
+                            I hereby indemnify and hold eHacks, its organizers, and agents of the facility utilized
+                            for
+                            the eHacks
+                            event harmless from all liability (including attorneys’ fees) or injury (including
+                            death).
+                        </p>
+                    </div>
+                </details>
+            </label>
+        </div>
+        <br>
+        <button type="submit" class="form-submit" id="submit-btn">Register</button>
+
+        <p style="text-align: center; margin-top: 20px; color: var(--text-muted);">
+            Already registered? <a [routerLink]="['/login']"
+                style="color: var(--neon-cyan); text-decoration: none;">Login
+                here</a>
+        </p>
+    </form>
+</section>

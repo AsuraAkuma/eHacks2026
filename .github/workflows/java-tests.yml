@@ -1,0 +1,13 @@
+name: Legacy Java Workflow (Manual)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deprecated:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Notice
+        run: |
+          echo "This workflow is deprecated."
+          echo "Use .github/workflows/ci.yml and .github/workflows/e2e.yml instead."

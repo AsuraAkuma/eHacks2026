@@ -1,0 +1,8 @@
+# Root-level generated or temporary artifacts
+server/target/
+website/coverage/
+website/dist/
+
+# Legacy or prototype folders not intended for source control
+website_placeholder/
+website_temp/

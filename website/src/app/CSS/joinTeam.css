@@ -1,0 +1,56 @@
+/* Join Team Page Styles */
+.join-team {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+}
+
+.join-team .card {
+    max-width: 760px;
+    width: 100%;
+    text-align: left;
+    padding: 32px;
+}
+
+#teamName {
+    font-family: var(--font-header);
+    color: var(--neon-electric-blue);
+    font-size: 1.75rem;
+    margin-bottom: 8px;
+}
+
+#teamDescription {
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+
+.team-looking-for {
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(0, 191, 255, 0.06);
+    padding: 16px;
+    border-radius: 8px;
+    color: var(--text-light);
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+.accept-invite-btn {
+    min-width: 180px;
+    align-self: end;
+}
+
+@media (max-width: 768px) {
+    .join-team {
+        padding: 40px 16px;
+    }
+
+    #teamName {
+        font-size: 1.4rem;
+    }
+}

@@ -1,0 +1,104 @@
+:host {
+    display: block;
+}
+
+.timeline-item {
+    margin-bottom: 50px;
+    position: relative;
+}
+
+:host:nth-child(odd) .timeline-content {
+    margin-left: 0;
+    margin-right: 52%;
+    text-align: right;
+}
+
+:host:nth-child(even) .timeline-content {
+    margin-left: 52%;
+    margin-right: 0;
+    text-align: left;
+}
+
+.timeline-marker {
+    position: absolute;
+    left: 50%;
+    top: calc(50% - 10px);
+    transform: translateX(-50%);
+    width: 20px;
+    height: 20px;
+    background: var(--neon-cyan);
+    border: 3px solid var(--bg-dark-space);
+    border-radius: 50%;
+    z-index: 3;
+    box-shadow: 0 0 20px var(--neon-cyan);
+    transition: var(--transition-default);
+}
+
+.timeline-item:hover .timeline-marker {
+    background: var(--neon-magenta);
+    box-shadow: 0 0 30px var(--neon-magenta);
+    width: 28px;
+    height: 28px;
+    transform: translateX(-50%) translateY(-4px);
+}
+
+.timeline-content {
+    background: rgba(0, 255, 224, 0.05);
+    border: 2px solid var(--neon-cyan);
+    border-radius: var(--radius-lg);
+    padding: 25px;
+    transition: var(--transition-default);
+    box-shadow: 0 0 15px rgba(0, 255, 224, 0.2);
+}
+
+.timeline-content:hover {
+    border-color: var(--neon-magenta);
+    background: rgba(255, 0, 255, 0.05);
+    box-shadow: 0 0 30px rgba(255, 0, 255, 0.3);
+}
+
+.timeline-content h4 {
+    font-size: 1.3rem;
+    color: var(--neon-electric-blue);
+    margin-bottom: 8px;
+    font-family: var(--font-header);
+}
+
+.timeline-content p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+
+    :host:nth-child(odd) .timeline-content,
+    :host:nth-child(even) .timeline-content {
+        margin-left: 60px;
+        margin-right: 0;
+        text-align: left;
+    }
+
+    .timeline-marker {
+        left: 20px;
+        top: calc(50% - 7px);
+        width: 14px;
+        height: 14px;
+        transform: translateX(-50%);
+    }
+
+    .timeline-item {
+        margin-bottom: 30px;
+    }
+
+    .timeline-content {
+        padding: 18px;
+    }
+
+    .timeline-content h4 {
+        font-size: 1.1rem;
+    }
+
+    .timeline-content p {
+        font-size: 0.9rem;
+    }
+}

@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  app:
+    cap_add:
+      - SYS_ADMIN
+      - DAC_READ_SEARCH
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: asura/ehacks_api:latest
+    container_name: ehacks_api
+    restart: unless-stopped
+    network_mode: "host"
+    environment:
+      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL:-jdbc:mysql://localhost:3306/eHacks}
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME:-eHacks}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD:-change-me}
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SERVER_PORT: 5507
+    volumes:
+      - ./uploads:/app/uploads:rw
+      - ./eHacks-2025:/app/eHacks-2025
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:5507/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s

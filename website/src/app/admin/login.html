@@ -1,0 +1,29 @@
+<section class="section"
+    style="padding-top: 140px; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+    <div style="animation: fadeInDown 0.8s ease-out;">
+        <h2 class="section-title">Login to eHacks Admin</h2>
+    </div>
+
+    <form class="contact-form" style="max-width: 500px; animation: fadeInUp 0.8s ease-out 0.2s both;"
+        (submit)="onLoginSubmit($event)">
+        <div class="form-group">
+            <label for="email" class="form-label">Email Address</label>
+            <input type="email" id="email" name="email" class="form-input" placeholder="your.email@example.com"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label for="password" class="form-label">Password</label>
+            <input type="password" id="password" name="password" class="form-input" placeholder="Enter your password"
+                required>
+        </div>
+
+        <button type="submit" class="form-submit">Sign In</button>
+
+        <p style="text-align: center; margin-top: 20px;">
+            <a href="#" style="color: var(--neon-cyan); text-decoration: none; font-size: 0.95rem;">Forgot your
+                password?</a>
+        </p>
+
+    </form>
+</section>

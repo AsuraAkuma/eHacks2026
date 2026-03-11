@@ -1,0 +1,20 @@
+<section class="section"
+    style="padding-top: 140px; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+    <div style="animation: fadeInDown 0.8s ease-out;">
+        <h2 class="section-title">Judge Portal Login</h2>
+        <p class="section-subtitle">Sign in with your judge code to access evaluations</p>
+    </div>
+
+    <form class="contact-form" (submit)="onJudgeLoginSubmit($event)"
+        style="max-width: 500px; animation: fadeInUp 0.8s ease-out 0.2s both;">
+        <div class="form-group">
+            <label for="judgeCode" class="form-label">Judge Login Code</label>
+            <input id="judgeCode" name="judgeCode" class="form-input" type="text"
+                placeholder="Enter your 18-character code" required>
+        </div>
+
+        <button class="form-submit" type="submit" [disabled]="isSubmitting">
+            {{isSubmitting ? 'Signing In...' : 'Sign In'}}
+        </button>
+    </form>
+</section>
